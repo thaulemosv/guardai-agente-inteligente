@@ -6,7 +6,7 @@
 2. Download do repositório base **DIO Agent** e abertura da pasta do projeto no VS Code.
 3. Execução do `hermes` diretamente dentro da pasta do projeto para carregar o `AGENTS.md` e as configurações do agente.
 
-## Teste com Código Vulnerável (`app.py`)
+## Etapa 1 - Teste com Código Vulnerável (`app.py`)
 
 Para simular um cenário real de falha em aplicação, foi criado o arquivo `app.py` com uma função simples de login:
 
