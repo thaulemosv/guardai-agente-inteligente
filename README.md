@@ -71,3 +71,11 @@ def fazer_login(usuario, senha):
 - **`try ... finally`:** garante que `conexao.close()` sempre será executado para fechar o banco de dados com segurança, mesmo se ocorrer algum erro no meio da consulta.
 
 **Registro do código-fonte:** Para facilitar a visualização e consulta, a etapa realizada foi documentado por meio de capturas de tela, disponibilizadas na pasta `images/` deste repositório. Dessa forma, quem desejar conferir a implementação original poderá acessar as imagens.
+
+## Validação da Correção
+
+Após atualizar o `app.py` com a consulta parametrizada, foi solicitada uma nova verificação ao agente com o seguinte comando:
+
+> *O arquivo `app.py` foi atualizado. Faça uma nova varredura e me confirme se a vulnerabilidade de SQL Injection foi mitigada.*
+
+O agente analisou novamente o código e confirmou que a vulnerabilidade de **SQL Injection** foi mitigada com sucesso.
