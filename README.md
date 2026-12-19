@@ -1,4 +1,4 @@
-# GuardAI-Agente-Inteligente
+# GuardAI Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 
 ## Preparando o Ambiente
 
@@ -33,3 +33,41 @@ def fazer_login(usuario, senha):
 
 - A função `fazer_login` conecta ao banco de dados SQLite (`banco_de_dados.db`), monta uma consulta SQL para buscar um usuário com aquela senha e retorna `"Acesso Permitido!"` se encontrar algum registro, ou `"Acesso Negado!"` caso contrário.
 - **Vulnerabilidade (SQL Injection):** na linha `query = f"SELECT ..."`, o código junta diretamente o texto digitado em `usuario` e `senha` dentro do comando SQL. Como não há separação entre o comando e os dados, uma pessoa mal-intencionada pode digitar trechos de código SQL no campo de login para alterar a lógica da consulta e tentar entrar sem saber a senha correta.
+
+**Registro do código-fonte:** Para facilitar a visualização e consulta, a etapa realizada foi documentado por meio de capturas de tela, disponibilizadas na pasta `images/` deste repositório. Dessa forma, quem desejar conferir a implementação original poderá acessar as imagens.
+
+## Análise com o Agente (AppSec) e Correção Segura
+
+Para analisar o arquivo vulnerável, foi enviado o seguinte comando ao **DIO Agent** no Hermes:
+
+> *Atue como um especialista em AppSec. Leia o arquivo `app.py` nesta pasta. Identifique se existe alguma vulnerabilidade crítica, explique como um atacante poderia explorá-la, cite a técnica correspondente no MITRE ATT&CK e reescreva o código corrigindo a falha de forma segura.*
+
+O agente detectou a vulnerabilidade de **SQL Injection** e sugeriu a versão corrigida:
+
+```python
+import sqlite3
+
+def fazer_login(usuario, senha):
+    conexao = sqlite3.connect('banco_de_dados.db')
+    try:
+        cursor = conexao.cursor()
+        cursor.execute(
+            "SELECT 1 FROM usuarios WHERE usuario = ? AND senha = ? LIMIT 1",
+            (usuario, senha),
+        )
+        resultado = cursor.fetchone()
+    finally:
+        conexao.close()
+
+    if resultado:
+        return "Acesso Permitido!"
+    return "Acesso Negado!"
+```
+
+### O que mudou no código corrigido?
+
+- **Consulta parametrizada (`?`):** em vez de juntar `usuario` e `senha` direto no texto da consulta, os `?` funcionam como espaços reservados e a tupla `(usuario, senha)` envia os valores separados para o SQLite. Assim, tudo o que for digitado é tratado apenas como dado (texto comum), nunca como comando SQL — bloqueando o SQL Injection.
+- **`SELECT 1 ... LIMIT 1`:** em vez de buscar todos os dados do usuário (`SELECT *`), a consulta apenas checa se existe ao menos um registro válido, evitando expor informações desnecessárias.
+- **`try ... finally`:** garante que `conexao.close()` sempre será executado para fechar o banco de dados com segurança, mesmo se ocorrer algum erro no meio da consulta.
+
+**Registro do código-fonte:** Para facilitar a visualização e consulta, a etapa realizada foi documentado por meio de capturas de tela, disponibilizadas na pasta `images/` deste repositório. Dessa forma, quem desejar conferir a implementação original poderá acessar as imagens.
