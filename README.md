@@ -185,3 +185,37 @@ Quando identificar perguntas relacionadas a segurança:
 
 O objetivo é formar profissionais capazes de pensar como analistas de segurança.
 ```
+
+## Atualização do `AGENTS.md`
+
+Para que o agente saiba quando ativar a nova habilidade de segurança, o arquivo `AGENTS.md` foi atualizado com a seção abaixo:
+
+```markdown
+## Security Skills
+
+O agente possui habilidades relacionadas à segurança
+
+- vulnerability-analysis
+
+Utilize essa habilidade quando o usuário perguntar sobre:
+
+- vulnerabilidades;
+- riscos;
+- falhas de segurança;
+- boas práticas;
+- análise defensiva.
+```
+
+## Validação Prática no Hermes
+
+Após todas as alterações, o **DIO Agent** foi testado novamente no Hermes com o seguinte cenário:
+
+> *"Quero analisar uma vulnerabilidade. Tenho um servidor Ubuntu exposto na internet. Não sei por onde começar."*
+
+O objetivo desse teste foi verificar se o agente, em vez de entregar comandos prontos, assume a postura de mentor em segurança — fazendo perguntas para entender o contexto antes de orientar medidas defensivas. *(Os prints da resposta do agente também estão na pasta `images/`.)*
+
+## Conclusão
+
+Este projeto demonstrou na prática que é possível especializar um agente de Inteligência Artificial apenas com arquivos estruturados em Markdown (`AGENTS.md`, `persona.md`, base de conhecimento e `SKILL.md`), sem treinar nenhum modelo.
+
+Ao longo do desafio, o **DIO Agent** evoluiu de um mentor geral de estudos para um assistente capaz de conduzir análises iniciais de segurança, identificar riscos (como SQL Injection no `app.py`) e incentivar o pensamento defensivo e boas práticas de proteção.
