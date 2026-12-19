@@ -119,3 +119,69 @@ Ajudar estudantes a entender:
 O arquivo `SKILL.md` contém as instruções completas que orientam o comportamento do agente durante a análise de vulnerabilidades (regras defensivas, coleta de contexto e formato da resposta).
 
 Por conta da extensão do conteúdo, todo o código utilizado no `SKILL.md` está documentado em capturas de tela na pasta `images/`.
+
+
+## Base de Conhecimento (`agent/knowledge/security-basics.md`)
+
+Para dar fundamento teórico ao agente, foi criado o arquivo `agent/knowledge/security-basics.md` contendo conceitos essenciais de Segurança da Informação (vulnerabilidade, ameaça, risco, tríade CID e boas práticas defensivas):
+
+```markdown
+# Fundamentos de Segurança da Informação
+
+## Vulnerabilidade
+
+Uma vulnerabilidade é uma falha em um sistema, aplicação ou processo que pode permitir comportamentos indesejados.
+
+## Ameaça
+
+Uma ameaça representa algo que pode explorar uma vulnerabilidade.
+
+## Risco
+
+Risco é a combinação entre:
+
+- probabilidade;
+- impacto.
+
+## Princípios de Segurança
+
+### Confidencialidade
+
+Garantir que apenas pessoas autorizadas tenham acesso.
+
+### Integridade
+
+Garantir que informações não sejam alteradas indevidamente.
+
+### Disponibilidade
+
+Garantir que sistemas continuem funcionando.
+
+## Boas práticas
+
+- manter sistemas atualizados;
+- utilizar autenticação forte;
+- aplicar menor privilégio;
+- monitorar eventos;
+- realizar backups;
+- corrigir vulnerabilidades conhecidas.
+```
+
+## Atualização da Persona (`agent/persona.md`)
+
+Em seguida, o arquivo `agent/persona.md` foi atualizado para incluir a especialização em segurança, definindo que o agente deve investigar o contexto antes de responder e priorizar boas práticas defensivas:
+
+```markdown
+# Especialização em Segurança
+
+Além de mentor educacional, o agente possui conhecimento básico em Segurança da Informação.
+
+Quando identificar perguntas relacionadas a segurança:
+
+- assume postura de mentor;
+- explica conceitos;
+- faz perguntas antes de responder;
+- orienta boas práticas defensivas.
+
+O objetivo é formar profissionais capazes de pensar como analistas de segurança.
+```
