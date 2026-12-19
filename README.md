@@ -79,3 +79,43 @@ Após atualizar o `app.py` com a consulta parametrizada, foi solicitada uma nova
 > *O arquivo `app.py` foi atualizado. Faça uma nova varredura e me confirme se a vulnerabilidade de SQL Injection foi mitigada.*
 
 O agente analisou novamente o código e confirmou que a vulnerabilidade de **SQL Injection** foi mitigada com sucesso.
+
+
+## Etapa 2 — Criando uma Extensão de Segurança Personalizada
+
+Para especializar o **DIO Agent** em cibersegurança, foi criada uma nova habilidade dentro da pasta `skills/`:
+
+- `skills/vulnerability-analysis/`
+  - `README.md`: documentação voltada para pessoas, explicando o propósito e o fluxo da skill.
+  - `SKILL.md`: roteiro com as instruções e regras defensivas que o agente segue ao analisar vulnerabilidades. *(As capturas de tela com o conteúdo completo utilizado no `SKILL.md` estão organizadas na pasta `images/`.)*
+
+### Estrutura do `README.md` da Skill
+
+```markdown
+# Vulnerability Analysis Skill
+
+Skill responsável por ensinar análise de vulnerabilidades.
+
+## Objetivo
+
+Ajudar estudantes a entender:
+
+- conceitos de segurança;
+- identificação de riscos;
+- impacto de vulnerabilidades;
+- boas práticas de correção.
+
+## Fluxo
+
+1. Entender o cenário
+2. Coletar informações
+3. Explicar o risco
+4. Apresentar melhorias
+5. Ensinar prevenção
+```
+
+### Estrutura do `SKILL.md`
+
+O arquivo `SKILL.md` contém as instruções completas que orientam o comportamento do agente durante a análise de vulnerabilidades (regras defensivas, coleta de contexto e formato da resposta).
+
+Por conta da extensão do conteúdo, todo o código utilizado no `SKILL.md` está documentado em capturas de tela na pasta `images/`.
